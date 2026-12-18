@@ -1,56 +1,65 @@
-# Welcome to your Expo app 👋
+# Small Help, Big Matter
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplikacja mobilna, w której seniorzy i osoby w potrzebie publikują drobne zadania (np. odebranie paczki i zaniesienie jej do paczkomatu) i znajdują osoby gotowe pomóc. Projekt edukacyjny, MVP bez płatności.
 
-## Get started
+![Testy](https://github.com/kdyzma/small-help/actions/workflows/tests.yml/badge.svg)
 
-1. Install dependencies
+## Status projektu
 
-   ```bash
-   npm install
-   ```
+Gotowy jest moduł reguł biznesowych z kompletem testów jednostkowych (44 testy, 100% pokrycia kodu). Ekrany aplikacji i połączenie z Firebase powstaną w kolejnych etapach.
 
-2. Start the app
+## Stack
 
-   ```bash
-   npx expo start
-   ```
+| Obszar                | Technologia                                                              |
+| --------------------- | ------------------------------------------------------------------------ |
+| Aplikacja mobilna     | React Native + Expo, TypeScript, Expo Router                             |
+| Backend (planowany)   | Firebase: Authentication (Google), Firestore, Security Rules, plan Spark |
+| Testy jednostkowe     | Jest (preset `jest-expo`)                                                |
+| Testy E2E (planowane) | Playwright na wersji web                                                 |
+| CI                    | GitHub Actions                                                           |
 
-In the output, you'll find options to open the app in a
+Platformy: Android jako produkt; wersja web wyłącznie jako środowisko testów Playwright; iOS przewidziany po MVP (kod przygotowany dzięki Expo).
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Jak uruchomić testy
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+Wymagania: Node.js (wersja LTS) i npm.
 
 ```bash
-npm run reset-project
+npm install
+npm test            # tryb obserwowania, wyjście klawiszem q
+npm run test:ci     # jednorazowo, z raportem pokrycia
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Raport pokrycia w HTML: `coverage/lcov-report/index.html`.
 
-### Other setup steps
+## Co jest przetestowane
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+Reguły biznesowe znajdują się w `src/domain/` i nie zależą od interfejsu ani bazy danych.
 
-## Learn more
+| Plik              | Reguła                                                                                                                                                                                                   |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `transitions.ts`  | Dozwolone przejścia statusów zadania: Opublikowane → Przyjęte → W trakcie → Zgłoszone jako wykonane → Zakończone; do tego Anulowane i Nieaktywne. Każde inne przejście kończy się błędem.                |
+| `applications.ts` | „Biorę” - akceptacja zadania: pomocnik ze średnią ocen ≥ 3 dostaje zadanie od razu; ze średnią < 3 lub bez ocen czeka na akceptację zlecającego. Nie można zgłosić się do własnego zadania ani dwa razy. |
+| `cancellation.ts` | Po przyjęciu zadania każda strona może poprosić o anulowanie; druga strona zatwierdza albo po 24 h anulowanie wykonuje się automatycznie.                                                                |
+| `ratings.ts`      | Po zakończeniu obie strony oceniają się wzajemnie (1–5). Po anulowaniu za zgodą nikt nie ocenia; po anulowaniu automatycznym ocenia strona, która nie anulowała.                                         |
+| `expiry.ts`       | Ogłoszenie z czasem dowolnym wygasa po 7 dniach, z terminem w chwili terminu. Brak reakcji zlecającego przez 3 dni po zgłoszeniu wykonania oznacza automatyczne potwierdzenie.                           |
+| `publish.ts`      | Wielokrotne kliknięcie „Opublikuj” tworzy dokładnie jedno zadanie.                                                                                                                                       |
 
-To learn more about developing your project with Expo, look at the following resources:
+Testy (`src/domain/__tests__/`) pokazują m.in.: matchery, testowanie granic, testy parametryzowane `it.each`, TDD, matchery asymetryczne, funkcje asynchroniczne, mocki (`jest.fn`), setup i teardown oraz sztuczny zegar (`jest.useFakeTimers`).
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Struktura projektu
 
-## Join the community
+| Folder                  | Zawartość                                 |
+| ----------------------- | ----------------------------------------- |
+| `src/app/`              | ekrany (Expo Router), na razie z szablonu |
+| `src/domain/`           | reguły biznesowe w czystym TypeScript     |
+| `src/domain/__tests__/` | testy jednostkowe Jest                    |
+| `.github/workflows/`    | GitHub Actions: testy przy każdym pushu   |
 
-Join our community of developers creating universal apps.
+## Praca z AI
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Część kodu i testów powstała z pomocą asystenta AI (Claude). Każdy test był uruchamiany i sprawdzany: reguła była celowo psuta, aby potwierdzić, że test robi się czerwony.
+
+## Licencja
+
+Zobacz plik [LICENSE](LICENSE).
