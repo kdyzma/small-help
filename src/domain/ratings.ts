@@ -11,8 +11,8 @@ export function ratingPermissions(
 ): RatingPermission[] {
   if (status === 'zakonczone') {
     return [
-      { author: 'zlecajacy', target: 'pomocnik' },
-      { author: 'pomocnik', target: 'zlecajacy' },
+      { author: 'zlecajacy', target: 'pomocnik' }, //zlecający ocenia pomocnika 
+      { author: 'pomocnik', target: 'zlecajacy' }, //pomocnik ocenia zlecającego
     ];
   }
   if (status === 'anulowane' && cancellation && !cancellation.confirmedByOtherSide) {
