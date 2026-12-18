@@ -1,4 +1,4 @@
-import { isListingExpired, shouldAutoConfirm } from "../expiry";
+import { isListingExpired, listingExpiresAt, shouldAutoConfirm } from "../expiry";
 import { DAY } from "../time";
 
 describe("wygasanie z fake timers", () => {
@@ -24,5 +24,29 @@ describe("wygasanie z fake timers", () => {
     const reportedAt = Date.now();
     jest.advanceTimersByTime(3 * DAY);
     expect(shouldAutoConfirm(reportedAt)).toBe(true);
+  });
+});
+
+describe("ogłoszenia z konkretnym terminem", () => {
+  const deadline = Date.UTC(2026, 11, 20, 15, 0);
+
+  it("wygasa dokładnie w chwili terminu", () => {
+    const listing = {
+      status: "opublikowane" as const,
+      deadlineType: "okno_odbioru" as const,
+      publishedAt: 0,
+      deadline,
+    };
+    expect(isListingExpired(listing, deadline - 1)).toBe(false);
+    expect(isListingExpired(listing, deadline)).toBe(true);
+  });
+
+  it("bez podanego terminu rzuca błąd", () => {
+    const listing = {
+      status: "opublikowane" as const,
+      deadlineType: "termin_koncowy" as const,
+      publishedAt: 0,
+    };
+    expect(() => listingExpiresAt(listing)).toThrow("Brak terminu");
   });
 });

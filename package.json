@@ -47,7 +47,8 @@
   "jest": {
     "preset": "jest-expo",
     "collectCoverageFrom": [
-      "src/domain/**/*.ts"
+      "src/domain/**/*.ts",
+      "!src/domain/types.ts"
     ]
   },
   "private": true

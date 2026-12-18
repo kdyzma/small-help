@@ -39,4 +39,11 @@ describe("anulowanie po przyjęciu", () => {
     const req = requestCancellation("przyjete", "zlecajacy", T0);
     expect(() => confirmCancellation(req, "zlecajacy")).toThrow("druga strona");
   });
+
+  it("automatycznie po 24 h, gdy anulował zlecający: ocenia pomocnik", () => {
+    const req = requestCancellation("przyjete", "zlecajacy", T0);
+    expect(ratingPermissions("anulowane", req)).toEqual([
+      { author: "pomocnik", target: "zlecajacy" },
+    ]);
+  });
 });
