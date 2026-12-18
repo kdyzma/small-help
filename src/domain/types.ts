@@ -11,7 +11,8 @@ export type Role = "zlecajacy" | "pomocnik";
 export type Actor = Role | "system";
 
 export type Action =
-  | "wybierz_osobe"
+  | "przyjmij_zadanie"
+  | "akceptuj_kandydata"
   | "rozpocznij"
   | "zglos_wykonanie"
   | "potwierdz_wykonanie"

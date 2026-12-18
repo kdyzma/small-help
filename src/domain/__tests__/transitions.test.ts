@@ -2,7 +2,8 @@ import { nextStatus } from "../transitions";
 
 describe("przejścia statusów", () => {
   it.each([
-    ["opublikowane", "wybierz_osobe", "zlecajacy", "przyjete"],
+    ["opublikowane", "przyjmij_zadanie", "pomocnik", "przyjete"],
+    ["opublikowane", "akceptuj_kandydata", "zlecajacy", "przyjete"],
     ["przyjete", "rozpocznij", "pomocnik", "w_trakcie"],
     ["w_trakcie", "zglos_wykonanie", "pomocnik", "zgloszone_wykonanie"],
     ["zgloszone_wykonanie", "potwierdz_wykonanie", "zlecajacy", "zakonczone"],
@@ -15,7 +16,8 @@ describe("przejścia statusów", () => {
 
   it.each([
     ["opublikowane", "zglos_wykonanie", "pomocnik"],
-    ["przyjete", "wybierz_osobe", "zlecajacy"],
+    ["przyjete", "przyjmij_zadanie", "pomocnik"],
+    ["opublikowane", "akceptuj_kandydata", "pomocnik"],
     ["zakonczone", "zwroc_do_realizacji", "zlecajacy"],
     ["w_trakcie", "zglos_wykonanie", "zlecajacy"],
   ] as const)("odrzuca: %s + %s (%s)", (from, action, by) => {

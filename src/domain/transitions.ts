@@ -5,7 +5,13 @@ type Rule = { from: TaskStatus; action: Action; by: Actor; to: TaskStatus };
 export const RULES: Rule[] = [
   {
     from: "opublikowane",
-    action: "wybierz_osobe",
+    action: "przyjmij_zadanie",
+    by: "pomocnik",
+    to: "przyjete",
+  },
+  {
+    from: "opublikowane",
+    action: "akceptuj_kandydata",
     by: "zlecajacy",
     to: "przyjete",
   },

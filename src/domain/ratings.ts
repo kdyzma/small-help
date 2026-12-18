@@ -26,3 +26,8 @@ export function ratingPermissions(
 export function isValidRating(value: number): boolean {
   return Number.isInteger(value) && value >= 1 && value <= 5;
 }
+/** Średnia ocen albo null, gdy użytkownik nie ma jeszcze żadnej oceny. */
+export function averageRating(ratings: number[]): number | null {
+  if (ratings.length === 0) return null;
+  return ratings.reduce((sum, r) => sum + r, 0) / ratings.length;
+}
