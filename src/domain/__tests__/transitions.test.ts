@@ -2,9 +2,8 @@ import { nextStatus } from "../transitions";
 
 describe("przejścia statusów", () => {
   it.each([
-    ["opublikowane", "przyjmij_zadanie", "pomocnik", "przyjete"],
-    ["opublikowane", "akceptuj_kandydata", "zlecajacy", "przyjete"],
-    ["przyjete", "rozpocznij", "pomocnik", "w_trakcie"],
+    ["opublikowane", "przyjmij_zadanie", "pomocnik", "w_trakcie"],
+    ["opublikowane", "akceptuj_kandydata", "zlecajacy", "w_trakcie"],
     ["w_trakcie", "zglos_wykonanie", "pomocnik", "zgloszone_wykonanie"],
     ["zgloszone_wykonanie", "potwierdz_wykonanie", "zlecajacy", "zakonczone"],
     ["zgloszone_wykonanie", "zwroc_do_realizacji", "zlecajacy", "w_trakcie"],
@@ -16,7 +15,7 @@ describe("przejścia statusów", () => {
 
   it.each([
     ["opublikowane", "zglos_wykonanie", "pomocnik"],
-    ["przyjete", "przyjmij_zadanie", "pomocnik"],
+    ["w_trakcie", "przyjmij_zadanie", "pomocnik"],
     ["opublikowane", "akceptuj_kandydata", "pomocnik"],
     ["zakonczone", "zwroc_do_realizacji", "zlecajacy"],
     ["w_trakcie", "zglos_wykonanie", "zlecajacy"],

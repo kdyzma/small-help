@@ -28,7 +28,7 @@ describe("zgłoszenia", () => {
       ]),
     ).toBe(false));
   it("nie do zadania już przyjętego", () =>
-    expect(canApply({ ...task, status: "przyjete" }, "ola", [])).toBe(false));
+    expect(canApply({ ...task, status: "w_trakcie" }, "ola", [])).toBe(false));
   it("pierwsze zgłoszenie przechodzi", () =>
     expect(canApply(task, "ola", [])).toBe(true));
 

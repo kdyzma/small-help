@@ -7,13 +7,13 @@ export const RULES: Rule[] = [
     from: "opublikowane",
     action: "przyjmij_zadanie",
     by: "pomocnik",
-    to: "przyjete",
+    to: "w_trakcie",
   },
   {
     from: "opublikowane",
     action: "akceptuj_kandydata",
     by: "zlecajacy",
-    to: "przyjete",
+    to: "w_trakcie",
   },
   {
     from: "opublikowane",
@@ -26,13 +26,6 @@ export const RULES: Rule[] = [
     action: "wygas_ogloszenie",
     by: "system",
     to: "nieaktywne",
-  },
-  { from: "przyjete", action: "rozpocznij", by: "pomocnik", to: "w_trakcie" },
-  {
-    from: "przyjete",
-    action: "anuluj_po_przyjeciu",
-    by: "system",
-    to: "anulowane",
   },
   {
     from: "w_trakcie",

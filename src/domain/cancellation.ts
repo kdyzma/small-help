@@ -9,7 +9,7 @@ export type CancellationRequest = {
 };
 
 export function canRequestCancellation(status: TaskStatus): boolean {
-  return status === "przyjete" || status === "w_trakcie";
+  return status === "w_trakcie";
 }
 
 export function requestCancellation(
